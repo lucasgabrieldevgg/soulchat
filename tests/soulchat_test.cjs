@@ -59,6 +59,13 @@ t('pesquisa real: Wikipédia + Wikidata no código', /wikipedia\.org\/w\/api\.ph
 t('chatlog mestre (memória viva) presente', /chatlog/i.test(html));
 t('modificadores de estilo (⚡) existem', /modificadores/i.test(html));
 
+t('piso: seleção na identidade ✦', html.includes('::selection{background:rgba(167,139,250,.38)'));
+t('piso: foco visível (:focus-visible)', html.includes(':focus-visible{outline:2px solid var(--brand)'));
+t('piso: scrollbar temático', html.includes('scrollbar-color:rgba(167,139,250,.35)'));
+t('piso: placeholders legíveis', html.includes('::placeholder{color:var(--muted)'));
+t('piso: meta description', html.includes('<meta name="description"'));
+t('zero var fantasma --tx', !html.includes('var(--tx)'));
+
 console.log('\n══════════════════════════');
 console.log(`RESULTADO: ${ok} ✓ / ${fail} ✗ ${fail === 0 ? '— SOULCHAT ÍNTEGRA ✦' : '— HÁ REGRESSÕES!'}`);
 process.exit(fail === 0 ? 0 : 1);

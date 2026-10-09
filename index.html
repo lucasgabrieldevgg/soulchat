@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0813">
 <title>SoulChat — narração viva</title>
+  <meta name="description" content="Histórias interativas com narração viva de IA: você escolhe, a história responde. Grátis, sem chave, direto no navegador.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0813'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23a78bfa'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E"/>
 <style>
   :root{
@@ -80,15 +81,23 @@
   .gcard.on .ck{background:#8b7cf7;border-color:#8b7cf7}
   .gctx{margin:-3px 0 10px;padding:0 6px}
   #at-menu{position:absolute;bottom:calc(100% - 6px);left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:5px;display:flex;flex-direction:column;gap:2px;max-height:190px;overflow:auto;box-shadow:var(--shadow);z-index:30}
-  #at-menu[hidden]{display:none!important}   /* SEM ISSO o display:flex ignora o hidden e o menu nunca sai da tela */
-  .at-item{display:flex;gap:9px;align-items:center;padding:7px 9px;border-radius:10px;cursor:pointer;color:var(--tx);background:none;border:0;text-align:left;font:inherit;font-size:14px;width:100%}
+  #at-menu[hidden]{display:none!important}
+  /* piso de acabamento: superfícies do navegador na identidade ✦ */
+  ::selection{background:rgba(167,139,250,.38);color:#fff}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+  html{scrollbar-color:rgba(167,139,250,.35) transparent;scrollbar-width:thin}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(167,139,250,.35);border-radius:99px;border:2px solid var(--bg)}
+  input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}   /* SEM ISSO o display:flex ignora o hidden e o menu nunca sai da tela */
+  .at-item{display:flex;gap:9px;align-items:center;padding:7px 9px;border-radius:10px;cursor:pointer;color:var(--ink);background:none;border:0;text-align:left;font:inherit;font-size:14px;width:100%}
   .at-item.on,.at-item:hover{background:rgba(139,124,247,.18)}
   .at-item img,.at-item .av{width:27px;height:27px;border-radius:50%;object-fit:cover;flex:none}
   .at-item b{font-weight:600}
-  .at-x{align-self:flex-end;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--tx);cursor:pointer;font-size:12px;line-height:1;padding:0}
+  .at-x{align-self:flex-end;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--ink);cursor:pointer;font-size:12px;line-height:1;padding:0}
   .mention{color:#b3a5ff;background:rgba(139,124,247,.16);padding:1px 5px;border-radius:7px;font-weight:600}
   .user .gtt{white-space:pre-wrap;word-break:break-word}
-  .gctx input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:10px;color:var(--tx);padding:8px 10px;font-size:13px}
+  .gctx input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:10px;color:var(--ink);padding:8px 10px;font-size:13px}
   /* respiro pra cima do composer fixo: a última fala do narrador nunca fica escondida atrás da caixa de escrever */
   #v-hist{padding-bottom:160px}
   @media (max-width:560px){ #v-hist{padding-bottom:180px} }
