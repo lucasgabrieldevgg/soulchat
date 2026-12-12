@@ -2288,5 +2288,29 @@ if('IntersectionObserver' in window){
 setTimeout(revealAll,2500); setTimeout(revealAll,6000);
 })();
 </script>
+
+<style>
+/* vida-visivel: assinatura viva na primeira tela (continua, sem depender de toque/rolagem) */
+
+.hero{position:relative}
+.hero .soul{position:relative}
+.hero .soul::before{content:"";position:absolute;inset:-42px;border-radius:50%;background:rgba(217,164,65,.30);box-shadow:0 0 70px 36px rgba(217,164,65,.30);pointer-events:none;animation:vv-halo 2.6s ease-in-out infinite}
+.hero .soul svg{position:relative}
+@keyframes vv-halo{0%,100%{transform:scale(.68);opacity:.30}50%{transform:scale(1.28);opacity:1}}
+.hero .soul svg path:nth-child(2){animation:flame-in .9s .55s var(--spring) backwards,vv-chama 2.2s 1.2s ease-in-out infinite}
+@keyframes vv-chama{0%,100%{transform:scale(1,1) rotate(-4deg)}28%{transform:scale(1.24,1.38) rotate(6deg)}52%{transform:scale(.90,1.06) rotate(-7deg)}76%{transform:scale(1.18,1.30) rotate(4deg)}}
+.hero::after{content:"";position:absolute;left:34px;bottom:22px;width:9px;height:9px;border-radius:50%;background:#d9a441;box-shadow:28px -40px 0 -1px rgba(217,164,65,.75),-20px -76px 0 -2px rgba(217,164,65,.6),46px -108px 0 -2px rgba(217,164,65,.5);pointer-events:none;opacity:0;animation:vv-brasas 3.2s ease-in infinite}
+@keyframes vv-brasas{0%{transform:translateY(28px);opacity:0}25%{opacity:.95}100%{transform:translateY(-96px) translateX(16px);opacity:0}}
+.hero h1::after{animation:ink-line .8s 1s var(--ease) forwards,vv-tinta 2.8s 1.9s ease-in-out infinite alternate}
+@keyframes vv-tinta{from{transform:scaleX(.55)}to{transform:scaleX(1)}}
+.hero::before{content:"";position:absolute;top:-30px;bottom:-10px;left:0;width:92px;background:rgba(217,164,65,.15);box-shadow:0 0 60px 30px rgba(217,164,65,.12);pointer-events:none;animation:vv-vela-luz 5.6s ease-in-out infinite alternate}
+@keyframes vv-vela-luz{from{transform:translateX(-150px) skewX(-12deg)}to{transform:translateX(430px) skewX(-12deg)}}
+.hero .soul svg{width:88px;height:88px}
+.mcard .mi{animation:vv-bob 2.8s ease-in-out infinite}
+.modes .mcard:nth-child(2) .mi{animation-delay:.45s}.modes .mcard:nth-child(3) .mi{animation-delay:.9s}.modes .mcard:nth-child(4) .mi{animation-delay:1.35s}
+@keyframes vv-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(3deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.mcard .mi{animation:none!important}.hero::after,.hero::before{display:none}.hero .soul::before{animation:none!important;transform:none;opacity:.4}.hero .soul svg path:nth-child(2),.hero h1::after{animation:none!important}}
+
+</style>
 </body>
 </html>
