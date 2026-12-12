@@ -291,6 +291,98 @@
   body.tema-claro{--brand:#855a0d;--gold:#7d560b}
   @media (max-width:560px){.hero{padding-top:30px}.sheet,.msheet{padding:18px}.row .btn{flex:1;justify-content:center}}
   @media (prefers-reduced-motion:reduce){.hbtn:active,.btn:active,.chip:active,.mcard:active{transform:none}}
+
+  /* ═══ animação nível prêmio: vela acendendo, tinta no papel, brasas ═══ */
+  :root{--spring:cubic-bezier(.22,1.35,.36,1)}
+  #ink-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;
+    background:var(--brand);transform:scaleX(0);transform-origin:0 50%}
+  #embers{position:fixed;inset:0;z-index:0;pointer-events:none}
+  header{animation:head-in .7s var(--ease) backwards}
+  @keyframes head-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  .hbtns .hbtn{animation:btn-in .55s var(--spring) backwards}
+  .hbtns .hbtn:nth-child(1){animation-delay:.10s}.hbtns .hbtn:nth-child(2){animation-delay:.15s}
+  .hbtns .hbtn:nth-child(3){animation-delay:.20s}.hbtns .hbtn:nth-child(4){animation-delay:.25s}
+  .hbtns .hbtn:nth-child(5){animation-delay:.30s}.hbtns .hbtn:nth-child(6){animation-delay:.35s}
+  .hbtns .hbtn:nth-child(7){animation-delay:.40s}.hbtns .hbtn:nth-child(8){animation-delay:.45s}
+  @keyframes btn-in{from{opacity:0;transform:translateY(-10px) scale(.8)}to{opacity:1;transform:none}}
+  .soulmark svg{transition:transform .4s var(--spring)}
+  .brand:hover .soulmark svg{transform:rotate(-6deg) scale(1.12)}
+  main:not([hidden]){animation:view-in .6s var(--ease) backwards}
+  @keyframes view-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  /* hero: o arco se desenha, a chama acende e tremula, o título assenta */
+  .hero .soul svg path:first-child{stroke-dasharray:96;stroke-dashoffset:96;animation:arch-draw 1.3s .15s var(--ease) forwards}
+  @keyframes arch-draw{to{stroke-dashoffset:0}}
+  .hero .soul svg path:nth-child(2){transform-box:fill-box;transform-origin:50% 82%;
+    animation:flame-in .9s .55s var(--spring) backwards,flame-flicker 2.6s 1.6s ease-in-out infinite}
+  @keyframes flame-in{from{opacity:0;transform:scale(.2) translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes flame-flicker{0%,100%{transform:scale(1) rotate(0deg)}30%{transform:scale(1.05,1.09) rotate(-2deg)}55%{transform:scale(.97,1.02) rotate(1.6deg)}78%{transform:scale(1.03,1.06) rotate(-1deg)}}
+  .hero h1{position:relative;display:inline-block;animation:title-settle 1s .35s var(--ease) backwards}
+  @keyframes title-settle{from{opacity:0;transform:translateY(22px);letter-spacing:.015em}to{opacity:1;transform:none;letter-spacing:-.02em}}
+  .hero h1::after{content:"";position:absolute;left:2px;bottom:-8px;height:3px;width:76px;border-radius:99px;
+    background:var(--brand);transform:scaleX(0);transform-origin:0 50%;animation:ink-line .8s 1s var(--ease) forwards}
+  @keyframes ink-line{to{transform:scaleX(1)}}
+  .hero p{animation:rise-soft .8s .65s var(--ease) backwards}
+  @keyframes rise-soft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  /* cards de modo: tilt magnético contido (vars vindas do JS, só ponteiro fino) */
+  .mcard{--base-y:0px;transform:perspective(900px) translateY(var(--base-y)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:transform .35s var(--ease),border-color .3s var(--ease),box-shadow .35s var(--ease)}
+  @media (min-width:561px){.modes .mcard:nth-child(2){--base-y:16px}}
+  .modes .mcard:hover{transform:perspective(900px) translateY(calc(var(--base-y) - 5px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    box-shadow:0 22px 54px rgba(0,0,0,.55)}
+  .mcard .mi{display:inline-block;transition:transform .4s var(--spring)}
+  .mcard:hover .mi{transform:translateY(-3px) rotate(-5deg) scale(1.14)}
+  .mcard h3{transition:color .25s var(--ease)}
+  .mcard:hover h3{color:var(--gold)}
+  /* formulários: a folha entra e os campos assentam em cascata */
+  .sheet>*{animation:rise-soft .55s var(--ease) backwards}
+  .sheet>*:nth-child(1){animation-delay:.05s}.sheet>*:nth-child(2){animation-delay:.10s}
+  .sheet>*:nth-child(3){animation-delay:.15s}.sheet>*:nth-child(4){animation-delay:.20s}
+  .sheet>*:nth-child(5){animation-delay:.25s}.sheet>*:nth-child(6){animation-delay:.30s}
+  .sheet>*:nth-child(7){animation-delay:.35s}.sheet>*:nth-child(8){animation-delay:.40s}
+  .sheet>*:nth-child(n+9){animation-delay:.45s}
+  /* CTA: preenchimento de tinta da esquerda pra direita */
+  .btn.primary{position:relative;isolation:isolate;overflow:hidden}
+  .btn.primary::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,246,222,.38);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ease)}
+  .btn.primary:hover::before{transform:scaleX(1)}
+  .btn:not(.primary):hover{transform:translateY(-2px)}
+  .chip{transition:border-color .2s var(--ease),background .25s var(--ease),transform .2s var(--spring)}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.on{animation:chip-pop .38s var(--spring)}
+  @keyframes chip-pop{0%{transform:scale(.9)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+  /* história: narração revelada como tinta secando; escolhas em cascata */
+  .narr{animation:ink-in .65s var(--ease) backwards}
+  @keyframes ink-in{from{opacity:0;transform:translateY(14px);clip-path:inset(0 0 88% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+  .user{animation:user-in .45s var(--spring) backwards}
+  @keyframes user-in{from{opacity:0;transform:translate(14px,10px) scale(.97)}to{opacity:1;transform:none}}
+  .grp-msg{animation:rise-soft .5s var(--ease) backwards}
+  .choices .choice{animation:choice-in .5s var(--ease) backwards}
+  .choices .choice:nth-child(1){animation-delay:.06s}.choices .choice:nth-child(2){animation-delay:.13s}
+  .choices .choice:nth-child(3){animation-delay:.20s}.choices .choice:nth-child(4){animation-delay:.27s}
+  .choices .choice:nth-child(n+5){animation-delay:.34s}
+  @keyframes choice-in{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+  .choice:hover{transform:translateX(6px)}
+  .bcard:hover,.gcard:hover{transform:translateX(5px)}
+  .gcard{transition:transform .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
+  .gcard.on .ck{animation:chip-pop .38s var(--spring)}
+  /* modais, composer e toast com mola própria */
+  .modal{animation:fade .22s ease}
+  .msheet{animation:sheet-in .45s var(--spring) backwards}
+  @keyframes sheet-in{from{opacity:0;transform:translateY(28px) scale(.965)}to{opacity:1;transform:none}}
+  #composer:not([hidden]){animation:composer-in .55s var(--ease) backwards}
+  @keyframes composer-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  .cbox{transition:transform .3s var(--ease),border-color .25s var(--ease),box-shadow .3s var(--ease)}
+  .cbox:focus-within{transform:translateY(-3px)}
+  .send svg{transition:transform .3s var(--spring)}
+  .send:hover svg{transform:translate(2px,-2px) rotate(8deg)}
+  #toast{transition:opacity .3s var(--ease),transform .45s var(--spring)}
+  .thinking i{animation-name:ember-hop}
+  @keyframes ember-hop{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-7px) scale(1.25);opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    #ink-progress,#embers{display:none!important}
+    .mcard,.modes .mcard:hover{transform:translateY(var(--base-y,0px))}
+    .hero h1::after{transform:scaleX(1)}
+  }
 </style>
 </head>
 <body>
@@ -1941,6 +2033,77 @@ document.addEventListener('keydown',function(e){
   var el=e.target.closest&&e.target.closest('.mcard[role="button"],.bcard[role="button"],.gcard[role="checkbox"]');
   if(el){e.preventDefault();el.click();}
 });
+</script>
+<script>
+/* camada de animação: brasas da vela, progresso de leitura, tilt dos cards.
+   Só transform/opacity; desliga tudo em prefers-reduced-motion. */
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* progresso de leitura (linha de tinta no topo) */
+  var bar=document.createElement('div'); bar.id='ink-progress'; bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  var ticking=false;
+  function paintProgress(){
+    ticking=false;
+    var max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  }
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(paintProgress);} },{passive:true});
+  paintProgress();
+  if(reduce) return;
+  /* brasas subindo da vela (canvas leve, pausa fora da aba) */
+  var cv=document.createElement('canvas'); cv.id='embers'; cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var ctx=cv.getContext&&cv.getContext('2d'), W=0,H=0, parts=[], last=0;
+  if(!ctx) return;
+  function size(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  size(); addEventListener('resize',size);
+  function spawn(seed){
+    return {x:Math.random()*W, y:seed?Math.random()*H:H+8, r:.8+Math.random()*1.9,
+      vy:14+Math.random()*30, sway:10+Math.random()*26, ph:Math.random()*6.28,
+      life:0, ttl:6+Math.random()*7, a:.10+Math.random()*.30};
+  }
+  for(var i=0;i<26;i++) parts.push(spawn(true));
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(document.hidden) { last=now; return; }
+    var dt=Math.min(.05,(now-last)/1000||.016); last=now;
+    ctx.clearRect(0,0,W,H);
+    for(var j=0;j<parts.length;j++){
+      var p=parts[j]; p.life+=dt; p.y-=p.vy*dt; p.ph+=dt*.9;
+      if(p.y<-10||p.life>p.ttl) parts[j]=p=spawn(false);
+      var fade=Math.min(1,p.life/1.2)*Math.min(1,(p.ttl-p.life)/1.6);
+      ctx.beginPath();
+      ctx.arc(p.x+Math.sin(p.ph)*p.sway*.35,p.y,p.r,0,6.2832);
+      ctx.fillStyle='rgba(232,198,106,'+(p.a*fade).toFixed(3)+')';
+      ctx.fill();
+    }
+  }
+  requestAnimationFrame(frame);
+  /* tilt magnético sutil nos cards de modo (ponteiro fino apenas) */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.mcard').forEach(function(card){
+      var raf=0;
+      card.addEventListener('pointermove',function(e){
+        if(raf) return;
+        raf=requestAnimationFrame(function(){
+          raf=0;
+          var r=card.getBoundingClientRect();
+          var dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+          card.style.setProperty('--ry',(dx*5).toFixed(2)+'deg');
+          card.style.setProperty('--rx',(-dy*5).toFixed(2)+'deg');
+        });
+      });
+      card.addEventListener('pointerleave',function(){
+        card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg');
+      });
+    });
+  }
+  /* limpa o delay de reveal depois da entrada, pra hover responder na hora */
+  document.addEventListener('transitionend',function(e){
+    if(e.target.classList&&e.target.classList.contains('reveal')) e.target.style.transitionDelay='';
+  });
+})();
 </script>
 </body>
 </html>
