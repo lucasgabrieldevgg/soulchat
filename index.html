@@ -251,12 +251,52 @@
   .reveal.in{opacity:1;transition:opacity .5s ease,transform .5s ease}
   @media (prefers-reduced-motion:reduce){ .reveal{opacity:1} .reveal:not(.in){transform:none} }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+
+  /* ═══ refinamento UX: toque, foco, ritmo, estados (identidade preservada) ═══ */
+  :root{--ease:cubic-bezier(.22,1,.36,1);--dur:.18s}
+  html{scroll-padding-top:76px}
+  body{text-rendering:optimizeLegibility}
+  .hbtn{width:44px;height:44px;transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+  .hbtn:active,.btn:active,.chip:active,.mini:active,.choice:active,.send:active{transform:scale(.97)}
+  .hbtn:focus-visible,.mcard:focus-visible,.bcard:focus-visible,.gcard:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @media (max-width:600px){.hbtn{width:38px;height:44px}.hbtns{gap:2px}}
+  .hero{padding-top:52px}
+  .hero h1{font-size:clamp(42px,8vw,58px);letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+  .hero p{font-size:16.5px;line-height:1.65;max-width:54ch}
+  .modes{gap:16px;margin-top:36px}
+  .mcard{transition:transform .28s var(--ease),border-color .28s var(--ease)}
+  .mcard:active{transform:scale(.985)}
+  .mcard p{line-height:1.55}
+  input[type=text],input[type=password],textarea,select{min-height:48px;font-size:16px;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+  input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(217,164,65,.28)}
+  input::placeholder,textarea::placeholder{opacity:1}
+  .btn{min-height:46px;transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .chip{min-height:44px;display:inline-flex;align-items:center;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+  .chip.mini{min-height:40px}
+  .mini{min-height:44px;display:inline-flex;align-items:center;transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+  .choice{min-height:54px;transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+  .choice:hover{background:rgba(217,164,65,.06)}
+  .switch{min-height:52px}
+  .switch input{width:20px;height:20px;flex:none}
+  .switch:focus-within{border-color:rgba(217,164,65,.65)}
+  .nota .pin{min-height:40px}
+  .at-item{min-height:44px}
+  .at-x{width:36px;height:36px}
+  .bcard{min-height:72px;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+  .gcard{min-height:64px}
+  .narr{max-width:68ch}
+  .sheet .hint,.msheet .hint{line-height:1.6;max-width:62ch}
+  #versao{color:var(--muted)}
+  body.tema-claro{--brand:#855a0d;--gold:#7d560b}
+  @media (max-width:560px){.hero{padding-top:30px}.sheet,.msheet{padding:18px}.row .btn{flex:1;justify-content:center}}
+  @media (prefers-reduced-motion:reduce){.hbtn:active,.btn:active,.chip:active,.mcard:active{transform:none}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="brand"><span class="soulmark"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 44V22a14 14 0 0 1 28 0v22" fill="none" stroke="#d9a441" stroke-width="3.2" stroke-linecap="round"/><path d="M24 8c3.5 5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 2.5-7 6-12z" fill="#d9a441"/><path d="M14 44h20" stroke="#f1e7d7" stroke-width="3.2" stroke-linecap="round"/></svg></span> <span>SoulChat</span> <small>· narração viva, você interfere</small> <span id="versao" style="opacity:.45;font-size:10.5px;margin-left:4px"></span></div>
+  <div class="brand"><span class="soulmark"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 44V22a14 14 0 0 1 28 0v22" fill="none" stroke="#d9a441" stroke-width="3.2" stroke-linecap="round"/><path d="M24 8c3.5 5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 2.5-7 6-12z" fill="#d9a441"/><path d="M14 44h20" stroke="#f1e7d7" stroke-width="3.2" stroke-linecap="round"/></svg></span> <span>SoulChat</span> <small>· narração viva, você interfere</small> <span id="versao" style="font-size:11px;margin-left:4px"></span></div>
   <div class="hbtns">
     <button id="b-home" class="hbtn" title="Tela inicial — suas histórias" aria-label="Início">🏠</button>
     <button id="b-voz" class="hbtn" title="Narrar em voz alta" aria-label="Voz">🔊</button>
@@ -278,17 +318,17 @@
     <p>Sua história, narrada viva. Pesquisa real em qualquer idioma (Wikipédia + Wikidata), modificadores de estilo, memória contínua — e você interfere a qualquer momento.</p>
   </div>
   <div class="modes">
-    <div class="mcard" id="m-nova">
+    <div class="mcard" id="m-nova" role="button" tabindex="0" aria-label="Nova história">
       <div class="mi">📖</div>
       <h3>Nova história</h3>
       <p>Universo + premissa. O narrador conduz, você decide o rumo a cada cena.</p>
     </div>
-    <div class="mcard" id="m-personagem">
+    <div class="mcard" id="m-personagem" role="button" tabindex="0" aria-label="História com personagem">
       <div class="mi">🎭</div>
       <h3>Com personagem</h3>
       <p>Ficha do personagem — preencha do zero ou deixe a IA pesquisar e preencher pra você.</p>
     </div>
-    <div class="mcard" id="m-grupo">
+    <div class="mcard" id="m-grupo" role="button" tabindex="0" aria-label="Grupo de personagens">
       <div class="mi">👥</div>
       <h3>Grupo</h3>
       <p>Junte personagens da sua biblioteca no mesmo chat. Marque com @ quem vai falar — e eles reagem entre si.</p>
@@ -306,16 +346,16 @@
   <div class="sheet">
     <h2>Nova história</h2>
     <p class="hint">Quanto mais clima você der, melhor a narração. Tudo pode ser vago — o narrador preenche (e pesquisa quando precisar, em qualquer idioma).</p>
-    <label>Universo / cenário *</label>
+    <label for="f-uni">Universo / cenário *</label>
     <input type="text" id="f-uni" placeholder="ex.: Star Wars, Brasil colonial, mundo pós-apocalíptico…">
-    <label>Seu personagem</label>
+    <label for="f-per">Seu personagem</label>
     <input type="text" id="f-per" placeholder="ex.: um contrabandista aposentado (opcional)">
-    <label>Premissa / como começa</label>
+    <label for="f-pre">Premissa / como começa</label>
     <textarea id="f-pre" placeholder="ex.: uma oferta irrecusável chega no pior momento possível…"></textarea>
     <div class="grid2">
-      <div><label>Tom</label>
+      <div><label for="f-tom">Tom</label>
         <select id="f-tom"><option>equilibrado</option><option>escuro</option><option>épico</option><option>cômico</option><option>misterioso</option><option>aconchegante</option></select></div>
-      <div><label>Ritmo</label>
+      <div><label for="f-rit">Ritmo</label>
         <select id="f-rit"><option>equilibrado</option><option>acelerado</option><option>contemplativo</option></select></div>
     </div>
     <div class="sect">
@@ -332,9 +372,9 @@
     <h2>História com personagem</h2>
     <p class="hint">Preencha o que souber — ou escreva só o nome e clique <b>🔎 Pesquisar e preencher</b> (Wikipédia/Wikidata em qualquer idioma; funciona até sem IA). A foto vem junto quando a página tem.</p>
     <div class="grid2">
-      <div><label>Nome do personagem *</label>
+      <div><label for="q-nome">Nome do personagem *</label>
         <input type="text" id="q-nome" placeholder="ex.: Asuka Langley, Dom Pedro I, sua OC…"></div>
-      <div><label>Origem / universo</label>
+      <div><label for="q-origem">Origem / universo</label>
         <input type="text" id="q-origem" placeholder="ex.: Neon Genesis Evangelion"></div>
     </div>
     <label>Nível da pesquisa (todos preenchem tudo — muda a profundidade/fidelidade)</label>
@@ -353,25 +393,25 @@
       <img id="q-fotoprev" alt="" hidden style="width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line);flex-shrink:0;background:var(--bg3)">
       <input type="text" id="q-foto" placeholder="https://… (cole o link de uma imagem, opcional)">
     </div>
-    <label>Aparência</label>
+    <label for="q-apar">Aparência</label>
     <input type="text" id="q-apar" placeholder="ex.: cabelo vermelho, traje vermelho, olhos azuis…">
-    <label>Personalidade</label>
+    <label for="q-pers">Personalidade</label>
     <input type="text" id="q-pers" placeholder="ex.: orgulhosa, intensa, medo de abandon…">
-    <label>História / passado</label>
+    <label for="q-hist">História / passado</label>
     <textarea id="q-hist" placeholder="de onde vem, o que viveu, marcos importantes…"></textarea>
-    <label>Habilidades</label>
+    <label for="q-hab">Habilidades</label>
     <input type="text" id="q-hab" placeholder="ex.: piloto de EVA, sincronização alta…">
-    <label>Objetivo na história</label>
+    <label for="q-obj">Objetivo na história</label>
     <input type="text" id="q-obj" placeholder="o que esse personagem quer (opcional)">
-    <label>Detalhes livres</label>
+    <label for="q-extra">Detalhes livres</label>
     <input type="text" id="q-extra" placeholder="qualquer coisa a mais (opcional)">
     <div class="sect">
       <span class="st">📋 Já tem uma ficha pronta? Cole abaixo — ela é somada aos campos.</span>
       <textarea id="p-ficha" placeholder="Ficha colada (opcional)…" style="min-height:70px"></textarea>
     </div>
-    <label>Cenário da história</label>
+    <label for="p-uni">Cenário da história</label>
     <input type="text" id="p-uni" placeholder="onde a história acontece (opcional — o universo do personagem é o padrão)">
-    <label>Premissa inicial</label>
+    <label for="p-pre">Premissa inicial</label>
     <textarea id="p-pre" placeholder="ex.: acorda num lugar estranho sem lembrar como chegou…"></textarea>
     <div class="sect">
       <span class="st">⚡ Modificadores — liga/desliga a qualquer momento</span>
@@ -387,7 +427,7 @@
   <div class="sheet">
     <button class="mini" id="g-cancel">← voltar</button>
     <h2 id="g-tit-h">Novo grupo</h2>
-    <input id="g-titulo" placeholder="Nome do grupo (ex.: Patrola da noite)" maxlength="60">
+    <input id="g-titulo" aria-label="Nome do grupo" placeholder="Nome do grupo (ex.: Patrola da noite)" maxlength="60">
     <p class="hint" style="color:var(--muted);font-size:13px">Escolha 2+ personagens da biblioteca 📚 (falta um? crie no 🎭). Pra cada um, você pode dizer o que ele faz ali.</p>
     <div id="g-lista"></div>
     <button id="g-go" class="go">✅ Criar grupo</button>
@@ -395,13 +435,13 @@
 </main>
 
 <main id="v-hist" hidden>
-  <div id="feed"></div>
+  <div id="feed" aria-live="polite" aria-label="História"></div>
 </main>
 
 <div id="composer" hidden>
   <div id="at-menu" hidden></div>
   <div class="cbox">
-    <textarea id="in" placeholder='Sua ação… *abro a porta* "Tem alguém?" · !pesquisar: tema · !resumo (⌨️)'></textarea>
+    <textarea id="in" aria-label="Sua ação ou mensagem" placeholder='Sua ação… *abro a porta* "Tem alguém?" · !pesquisar: tema · !resumo (⌨️)'></textarea>
     <button id="send" class="send" aria-label="Enviar">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
     </button>
@@ -409,7 +449,7 @@
 </div>
 
 <!-- ═══ CÓDIGOS ═══ -->
-<div id="m-codes" class="modal" hidden>
+<div id="m-codes" class="modal" role="dialog" aria-modal="true" aria-label="Códigos de controle" hidden>
   <div class="msheet">
     <h2>Códigos de controle</h2>
     <p class="hint" style="color:var(--muted);font-size:13.5px">Escreva junto na sua mensagem — o narrador entende. Legenda disponível a qualquer momento (botão ⌨️).</p>
@@ -433,7 +473,7 @@
 </div>
 
 <!-- ═══ MODIFICADORES ═══ -->
-<div id="m-mods" class="modal" hidden>
+<div id="m-mods" class="modal" role="dialog" aria-modal="true" aria-label="Modificadores" hidden>
   <div class="msheet">
     <h2>Modificadores</h2>
     <p class="hint">Estilos que mudam a narração <b>na hora</b>: clique para ligar/desligar mesmo no meio da conversa. Vale para a próxima resposta do narrador.</p>
@@ -448,7 +488,7 @@
 </div>
 
 <!-- ═══ GERENCIADOR DE PESQUISA ═══ -->
-<div id="m-pesq" class="modal" hidden>
+<div id="m-pesq" class="modal" role="dialog" aria-modal="true" aria-label="Gerenciador de pesquisa" hidden>
   <div class="msheet">
     <h2>Gerenciador de pesquisa</h2>
     <p class="hint">Wikipédia + Wikidata, direto do navegador (fontes grátis). A destilação em notas usa sua IA — configure a chave no ⚙️. A IA escolhe <b>idiomas e estratégia</b> (pt, en, es, fr, de, it, ja, zh, ru…) e para quando já tem a informação.</p>
@@ -477,11 +517,11 @@
 </div>
 
 <!-- ═══ PREFERÊNCIAS ═══ -->
-<div id="m-cfg" class="modal" hidden>
+<div id="m-cfg" class="modal" role="dialog" aria-modal="true" aria-label="Preferências" hidden>
   <div class="msheet">
     <h2>Preferências</h2>
     <p class="hint">A IA já vem funcionando (proxy do criador, em segredo no servidor) — nada pra configurar aqui. A IA é grátis com limite diário (pra o site continuar de pé pra todo mundo).</p>
-    <label>🌐 Idioma do site/narração</label>
+    <label for="cfg-lang">🌐 Idioma do site/narração</label>
     <select id="cfg-lang">
       <option value="auto">Automático (acompanha o idioma que você escrever)</option>
       <option value="pt">Português (Brasil)</option>
@@ -492,13 +532,13 @@
       <option value="de">Deutsch</option>
       <option value="it">Italiano</option>
     </select>
-    <label>🎨 Aparência</label>
+    <label for="cfg-tema">🎨 Aparência</label>
     <select id="cfg-tema">
       <option value="sistema">Sistema (segue o do seu aparelho)</option>
       <option value="claro">☀️ Claro</option>
       <option value="escuro">🌙 Escuro</option>
     </select>
-    <label>🗣️ Como o personagem fala (modo personagem)</label>
+    <label for="cfg-fala">🗣️ Como o personagem fala (modo personagem)</label>
     <select id="cfg-fala">
       <option value="auto">Automático (a IA adapta: conversa = direto, ação = narrado)</option>
       <option value="direto">Direto — o personagem conversa com você em 1ª pessoa</option>
@@ -508,7 +548,7 @@
   </div>
 </div>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -702,7 +742,7 @@ function renderBiblio(){
   el.innerHTML=b.map(r=>{
     const d=new Date(r.atualizado);
     const dt=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-    return `<div class="bcard" data-id="${r.id}">
+    return `<div class="bcard" data-id="${r.id}" role="button" tabindex="0" aria-label="Abrir história ${esc(r.titulo||'sem título')}">
       ${r.foto?`<img class="bfoto" src="${esc(r.foto)}" alt="">`:'<div class="bfoto bnone">'+(r.modo==='personagem'?'🎭':r.modo==='grupo'?'👥':'📖')+'</div>'}
       <div class="binfo"><div class="bt">${esc(r.titulo)}</div>
       <div class="bs">${r.modo==='personagem'?'🎭 personagem':r.modo==='grupo'?'👥 grupo':'📖 história'} · ${r.n} turnos · ${dt}</div></div>
@@ -1273,7 +1313,7 @@ function pintaGLista(){
   const cand=biblio().filter(r=>r.ficha&&nomeDeFicha(r.ficha));
   $('#g-lista').innerHTML=cand.length?cand.map(r=>{
     const sel=GSEL.find(m=>m.id===r.id);
-    return '<div class="gcard '+(sel?'on':'')+'" data-id="'+r.id+'">'+(r.foto?'<img src="'+esc(r.foto)+'" alt="">':'<span class="av avletra" style="width:42px;height:42px">'+esc((r.titulo||'?')[0]).toUpperCase()+'</span>')+'<div class="gi"><b>'+esc(r.titulo)+'</b><small>'+esc((r.universo||'').slice(0,60))+'</small></div><div class="ck">'+(sel?'✓':'')+'</div></div>'+(sel?'<div class="gctx"><input data-ctx="'+r.id+'" placeholder="O que ele faz neste grupo? (opcional)" value="'+esc(sel.ctx||'')+'" maxlength="120"></div>':'');
+    return '<div class="gcard '+(sel?'on':'')+'" data-id="'+r.id+'" role="checkbox" tabindex="0" aria-checked="'+!!sel+'" aria-label="'+esc(r.titulo||'personagem')+'">'+(r.foto?'<img src="'+esc(r.foto)+'" alt="">':'<span class="av avletra" style="width:42px;height:42px">'+esc((r.titulo||'?')[0]).toUpperCase()+'</span>')+'<div class="gi"><b>'+esc(r.titulo)+'</b><small>'+esc((r.universo||'').slice(0,60))+'</small></div><div class="ck">'+(sel?'✓':'')+'</div></div>'+(sel?'<div class="gctx"><input data-ctx="'+r.id+'" placeholder="O que ele faz neste grupo? (opcional)" value="'+esc(sel.ctx||'')+'" maxlength="120"></div>':'');
   }).join(''):'<p class="hint" style="color:var(--muted)">Nenhum personagem na biblioteca ainda — crie um em 🎭 Com personagem (com 🔎 ele já entra com foto e essência).</p>';
   $('#g-lista').querySelectorAll('.gcard').forEach(c=>{
     c.onclick=e=>{ if(e.target&&e.target.closest&&e.target.closest('input')) return;
@@ -1893,6 +1933,14 @@ if(typeof navigator!=='undefined'&&'serviceWorker'in navigator){ try{ navigator.
   new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType===1) arm(n.parentNode||document); }); }); })
     .observe(document.body,{childList:true,subtree:true});
 })();
+</script>
+<script>
+/* acessibilidade: cards clicáveis (div) respondem a Enter/Espaço como botões */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var el=e.target.closest&&e.target.closest('.mcard[role="button"],.bcard[role="button"],.gcard[role="checkbox"]');
+  if(el){e.preventDefault();el.click();}
+});
 </script>
 </body>
 </html>
