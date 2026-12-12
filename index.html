@@ -697,8 +697,9 @@ async function callAI(msgs){
     if(CFG.key) filaOR().forEach(m=>tentativas.push({nome:'openrouter',url:'https://openrouter.ai/api/v1/chat/completions',key:CFG.key,model:m,or:true}));
     if(CFG.keynv) filaNV().forEach(m=>tentativas.push({nome:'nvidia',url:'https://integrate.api.nvidia.com/v1/chat/completions',key:CFG.keynv,model:m}));
     if(viaProxy){
-      filaOR().forEach(m=>tentativas.push({nome:'proxy·openrouter',url:CFG.proxy,provider:'openrouter',model:m}));
-      filaNV().forEach(m=>tentativas.push({nome:'proxy·nvidia',url:CFG.proxy,provider:'nvidia',model:m}));
+      /* via proxy só modelos da allowlist do servidor; modelo customizado só com chave própria */
+      filaOR().filter(m=>FILA_OR.includes(m)).forEach(m=>tentativas.push({nome:'proxy·openrouter',url:CFG.proxy,provider:'openrouter',model:m}));
+      filaNV().filter(m=>FILA_NV.includes(m)).forEach(m=>tentativas.push({nome:'proxy·nvidia',url:CFG.proxy,provider:'nvidia',model:m}));
     }
   } else if(CFG.prov==='openrouter'){
     filaOR().forEach(m=>tentativas.push({nome:'openrouter',url:'https://openrouter.ai/api/v1/chat/completions',key:CFG.key,model:m,or:true}));
@@ -717,7 +718,7 @@ async function callAI(msgs){
         headers:t.provider?{'Content-Type':'application/json'}:Object.assign({'Content-Type':'application/json'},
           t.key?{Authorization:'Bearer '+t.key}:{},
           t.or?{'HTTP-Referer':location.origin,'X-Title':'SoulChat'}:{}),
-        body:JSON.stringify(t.provider?{provider:t.provider,model:t.model,messages:msgs}:{model:t.model||undefined,messages:msgs}),
+        body:JSON.stringify(t.provider?{provider:t.provider,model:t.model,messages:msgs,max_tokens:2048}:{model:t.model||undefined,messages:msgs,max_tokens:2048}),
         signal:ctl?ctl.signal:undefined});
       if(!r.ok){ erros.push(t.nome+(t.model?'['+t.model.split('/').pop().replace(':free','')+']':'')+' '+r.status); return null; }
       const d=await r.json();
