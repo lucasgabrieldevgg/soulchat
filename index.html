@@ -384,12 +384,7 @@
     .hero h1::after{transform:scaleX(1)}
   }
 </style>
-<!-- fx-mobile: hero espera o primeiro paint (sem JS, nada fica invisivel) -->
-<script>(function(){var d=document.documentElement;d.classList.add('fx-wait');
-function rel(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('fx-wait');});});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rel);else rel();
-setTimeout(function(){d.classList.remove('fx-wait');},1600);})();</script>
-<style>html.fx-wait *,html.fx-wait *::before,html.fx-wait *::after{animation-play-state:paused!important}</style>
+<!-- causa-raiz 20261212b: sem gate JS universal (fx-wait removido) — loops de assinatura rodam desde o primeiro paint, mesmo se rAF/timer/JS falhar; entrada usa animation-delay; prefers-reduced-motion continua desligando. -->
 </head>
 <body>
 
@@ -2010,7 +2005,7 @@ if(H&&H.turnos&&H.turnos.length){ ver('v-hist'); render(); }
 else ver('v-home');
 const VERSAO='v2026-09-18 00:45';
 { const ve=$('#versao'); if(ve) ve.textContent=VERSAO; try{ console.log('SoulChat '+VERSAO); }catch(e){} }
-if(typeof navigator!=='undefined'&&'serviceWorker'in navigator){ try{ navigator.serviceWorker.register('sw.js'); }catch(e){} }
+if(typeof navigator!=='undefined'&&'serviceWorker'in navigator){ try{ navigator.serviceWorker.register('sw.js?v=20261212b'); }catch(e){} }
 </script>
 <script>
 /* camada visual: revelação suave ao rolar (não altera funcionalidade) */
@@ -2312,5 +2307,7 @@ setTimeout(revealAll,2500); setTimeout(revealAll,6000);
 @media (prefers-reduced-motion:reduce){.mcard .mi{animation:none!important}.hero::after,.hero::before{display:none}.hero .soul::before{animation:none!important;transform:none;opacity:.4}.hero .soul svg path:nth-child(2),.hero h1::after{animation:none!important}}
 
 </style>
+<style>/* causa-raiz 20261212b: loops da primeira dobra nunca pausados por gate JS */
+@media (prefers-reduced-motion:no-preference){.hero::before,.hero::after,.hero .soul::before,.hero .soul svg path:nth-child(2),.hero h1::after,.mcard .mi{animation-play-state:running}}</style>
 </body>
 </html>
