@@ -34,7 +34,7 @@ t('index.html carrega no jsdom sem crash', !!dom);
 t('document.title tem SoulChat', /SoulChat/i.test(doc ? doc.title : ''));
 
 // ─── 2. estrutura essencial ───
-t('header com .brand e .soulmark ✦', !!doc.querySelector('.brand .soulmark'));
+t('header com .brand e .soulmark (logo SVG)', !!doc.querySelector('.brand .soulmark'));
 t('3 modos da home: Nova história / Com personagem / Grupo', !!doc.querySelector('main') && /Nova história/.test(doc.body.textContent) && /Com personagem/.test(doc.body.textContent) && /Grupo/.test(doc.body.textContent));
 t('botões do header: home, voz, mods, pesquisa', !!doc.querySelector('#b-home') && !!doc.querySelector('#b-voz') && !!doc.querySelector('#b-mods') && !!doc.querySelector('#b-pesq'));
 t('#versao existe e o JS injeta a VERSAO', !!doc.querySelector('#versao') && /const VERSAO=/.test(html) && doc.querySelector('#versao').textContent.length > 4);
@@ -44,10 +44,10 @@ t('FIX #at-menu[hidden]{display:none!important} presente', /#at-menu\[hidden\]\{
 t('prefers-reduced-motion respeitado', /prefers-reduced-motion/.test(html));
 
 // ─── 4. identidade visual (a casa mística — não pode virar AI slop) ───
-t('serifada de identidade (--serif com Georgia)', /--serif:\s*Georgia/.test(html));
-t('paleta mística própria (lavanda #a78bfa, não roxo-clichê puro)', /#a78bfa/.test(html));
-t('favicon ✦ embutido (data URI SVG)', /rel="icon"[^>]*data:image\/svg\+xml/.test(html));
-t('header mobile: marca vira só ✦ e versão some', /\.brand>span:not\(\.soulmark\)\{display:none\}/.test(html) && /\.brand #versao\{display:none\}/.test(html));
+t('serifada de identidade (--serif Fraunces/Georgia)', /--serif:'Fraunces',Georgia/.test(html));
+t('paleta vela/manuscrito (âmbar #d9a441, sem gradiente roxo)', /#d9a441/.test(html) && !/gradient/.test(html));
+t('favicon logo.svg (chama SVG)', /rel="icon" href="logo\.svg"/.test(html));
+t('header mobile: marca vira só logo e versão some', /\.brand>span:not\(\.soulmark\)\{display:none\}/.test(html) && /\.brand #versao\{display:none\}/.test(html));
 t('sem fonte genérica no corpo (system-ui só como fallback)', /font-family:\s*-apple-system/.test(html) === false || /var\(--serif\)/.test(html));
 
 // ─── 5. segurança ───
@@ -59,9 +59,9 @@ t('pesquisa real: Wikipédia + Wikidata no código', /wikipedia\.org\/w\/api\.ph
 t('chatlog mestre (memória viva) presente', /chatlog/i.test(html));
 t('modificadores de estilo (⚡) existem', /modificadores/i.test(html));
 
-t('piso: seleção na identidade ✦', html.includes('::selection{background:rgba(167,139,250,.38)'));
+t('piso: seleção na identidade', html.includes('::selection{background:rgba(217,164,65,.38)'));
 t('piso: foco visível (:focus-visible)', html.includes(':focus-visible{outline:2px solid var(--brand)'));
-t('piso: scrollbar temático', html.includes('scrollbar-color:rgba(167,139,250,.35)'));
+t('piso: scrollbar temático', html.includes('scrollbar-color:rgba(217,164,65,.35)'));
 t('piso: placeholders legíveis', html.includes('::placeholder{color:var(--muted)'));
 t('piso: meta description', html.includes('<meta name="description"'));
 t('zero var fantasma --tx', !html.includes('var(--tx)'));

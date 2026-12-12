@@ -1,6 +1,8 @@
 [🇺🇸 English](README.md)
 
-# ✦ SoulChat
+# SoulChat
+
+<img src="logo.svg" width="72" alt="SoulChat logo">
 
 [![testes](https://github.com/lucasgabrieldevgg/soulchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/soulchat/actions/workflows/ci.yml)
 
