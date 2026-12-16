@@ -4,12 +4,12 @@
 
 <img src="logo.svg" width="72" alt="SoulChat logo">
 
-[![tests](https://github.com/lucasgabrieldevgg/soulchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/soulchat/actions/workflows/ci.yml)
+[![tests](https://github.com/lucsdevgg/soulchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/soulchat/actions/workflows/ci.yml)
 
 > Living AI narration — you steer, the story adapts. Successor to *Contador de Histórias*.
 
 ## 🌐 Play now
-**https://lucasgabrieldevgg.github.io/soulchat** — no account, no key: AI works out of the box. Your progress stays in your browser.
+**https://lucsdevgg.github.io/soulchat** — no account, no key: AI works out of the box. Your progress stays in your browser.
 
 One single file, zero install, runs in the browser (desktop and mobile). AI comes working out of the box — no sign-up, no pasting keys.
 
