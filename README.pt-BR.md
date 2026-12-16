@@ -4,12 +4,12 @@
 
 <img src="logo.svg" width="72" alt="SoulChat logo">
 
-[![testes](https://github.com/lucasgabrieldevgg/soulchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/soulchat/actions/workflows/ci.yml)
+[![testes](https://github.com/lucsdevgg/soulchat/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/soulchat/actions/workflows/ci.yml)
 
 > Narração viva com IA — você interfere, a história se adapta. Sucessor do *Contador de Histórias*.
 
 ## 🌐 Jogue agora
-**https://lucasgabrieldevgg.github.io/soulchat** — sem conta, sem chave: a IA vem de fábrica. Teu progresso fica no teu navegador.
+**https://lucsdevgg.github.io/soulchat** — sem conta, sem chave: a IA vem de fábrica. Teu progresso fica no teu navegador.
 
 Um arquivo só, zero instalação, roda no navegador (desktop e celular). A IA já vem funcionando de fábrica — não precisa criar conta nem colar chave nenhuma.
 
