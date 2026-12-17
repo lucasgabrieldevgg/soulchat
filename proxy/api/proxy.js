@@ -10,8 +10,10 @@
    ═══════════════════════════════════════════════════════════ */
 export const config = { runtime: 'edge' };
 
-const SITE = 'https://lucasgabrieldevgg.github.io';
-const ORIGENS_OK = [SITE, 'null', 'http://localhost', 'file://'];  /* 'null'/localhost = teste local do criador */
+const SITE = 'https://lucsdevgg.github.io';
+/* origem nova (rename 2026-12-16) + antiga durante a transição de páginas em cache;
+   'null'/localhost/file = teste local do criador */
+const ORIGENS_OK = [SITE, 'https://lucasgabrieldevgg.github.io'];
 const MAX_BODY = 300000;
 const CAP_DIA = 4000;   /* limite diário alto por instância */
 const CAP_IP_DIA = 300; /* teto diário por IP (best-effort, por instância) */
@@ -64,8 +66,12 @@ function estourouMinuto(ip, lim){
 }
 function origemOk(o){
   if (!o) return false;
-  if (o === 'null') return true;
-  return ORIGENS_OK.some(b => o.startsWith(b));
+  if (o === 'null' || o.startsWith('file://')) return true;
+  let u;
+  try { u = new URL(o); } catch (e) { return false; }
+  /* comparação exata de origem — startsWith aceitaria lucsdevgg.github.io.evil.com */
+  if (ORIGENS_OK.includes(u.origin)) return true;
+  return (u.hostname === 'localhost' || u.hostname === '127.0.0.1') && (u.protocol === 'http:' || u.protocol === 'https:');
 }
 
 export default async function handler(request) {

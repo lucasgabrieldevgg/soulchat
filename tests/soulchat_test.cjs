@@ -23,7 +23,7 @@ global.SpeechSynthesisUtterance = global.SpeechSynthesisUtterance || class {};
 
 let dom = null, doc = null, win = null;
 try {
-  dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://lucasgabrieldevgg.github.io/soulchat/' });
+  dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, url: 'https://lucsdevgg.github.io/soulchat/' });
   doc = dom.window.document; win = dom.window;
 } catch (e) { console.log('CRASH no carregamento: ' + e.message); }
 
@@ -52,6 +52,8 @@ t('sem fonte genérica no corpo (system-ui só como fallback)', /font-family:\s*
 
 // ─── 5. segurança ───
 t('proxy lê chave de process.env (NUNCA hardcoded)', /process\.env\.OR_KEY/.test(fs.readFileSync(path.join(__dirname, '..', 'proxy', 'api', 'proxy.js'), 'utf8')));
+t('proxy CORS na origem nova lucsdevgg.github.io', /const SITE = 'https:\/\/lucsdevgg\.github\.io'/.test(fs.readFileSync(path.join(__dirname, '..', 'proxy', 'api', 'proxy.js'), 'utf8')));
+t('Pollinations com modelo explícito e sem max_tokens (400 provado 2026-12-17)', /POLL_MODEL='openai-fast'/.test(html) && /semMaxTokens:true/.test(html));
 t('sem segredo no index.html', !/ghp_[A-Za-z0-9]{20,}|sk-or-v1-|sk-ant-|vcp_[A-Za-z0-9]{20,}/.test(html));
 
 // ─── 6. IA é o produto: núcleo de pesquisa (RAG) e narrador presentes ───
