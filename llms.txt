@@ -1,0 +1,7 @@
+# SoulChat
+
+> Living AI narration: you steer, the story adapts. Progress stays in your browser.
+
+- Site: https://soulchat-lucsdevgg.vercel.app
+- Source: https://github.com/lucsdevgg/soulchat
+- Privacy: https://soulchat-lucsdevgg.vercel.app/privacy.html

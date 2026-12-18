@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soulchat-lucsdevgg.vercel.app/sitemap.xml
